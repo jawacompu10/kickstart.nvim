@@ -99,7 +99,7 @@ do
   vim.g.maplocalleader = ' '
 
   -- Set to true if you have a Nerd Font installed and selected in the terminal
-  vim.g.have_nerd_font = false
+  vim.g.have_nerd_font = true
 
   -- [[ Setting options ]]
   --  See `:help vim.o`
@@ -110,7 +110,7 @@ do
   vim.o.number = true
   -- You can also add relative line numbers, to help with jumping.
   --  Experiment for yourself to see if you like it!
-  -- vim.o.relativenumber = true
+  vim.o.relativenumber = true
 
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
@@ -184,6 +184,14 @@ do
   -- Clear highlights on search when pressing <Esc> in normal mode
   --  See `:help hlsearch`
   vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+
+  -- Cycle tabs using Tab and Shift-Tab
+  vim.keymap.set('n', '<Tab>', '<cmd>tabnext<CR>')
+  vim.keymap.set('n', '<S-Tab>', '<cmd>tabprevious<CR>')
+
+  -- Save using Control+S and Quit with Control+X
+  vim.keymap.set('n', '<C-s>', '<cmd>w<CR>')
+  vim.keymap.set('n', '<C-x>', '<cmd>qa<CR>')
 
   -- Diagnostic Config & Keymaps
   --  See `:help vim.diagnostic.Opts`
